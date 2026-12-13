@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-1.5 w-full text-left">
-    <label v-if="label" class="text-sm font-medium text-slate-700">
+    <label v-if="label" class="text-sm font-medium text-slate-700 dark:text-slate-200">
       {{ label }}
     </label>
 
@@ -16,9 +16,9 @@
       :filter="filter"
       filter-placeholder="Pesquisar..."
       :class="[
-        'w-full !border !border-slate-300 !bg-white !rounded-lg !shadow-xs transition-colors duration-200',
-        '!outline-hidden focus-within:!ring-2 focus-within:!ring-blue-500/20 focus-within:!border-blue-500',
-        disabled ? 'opacity-50 cursor-not-allowed bg-slate-50' : '',
+        'w-full !border !border-slate-300 dark:!border-slate-700 !bg-white dark:!bg-slate-900 !rounded-lg !shadow-xs transition-colors duration-200',
+        '!outline-hidden focus-within:!ring-2 focus-within:!ring-blue-500/20 focus-within:!border-blue-500 dark:focus-within:!border-blue-400',
+        disabled ? 'opacity-50 cursor-not-allowed bg-slate-50 dark:!bg-slate-800' : '',
         customClass,
       ]"
       v-bind="$attrs"

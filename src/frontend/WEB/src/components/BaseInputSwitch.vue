@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex items-center gap-3 bg-slate-50 p-3 rounded-lg border border-slate-100 transition-colors hover:bg-slate-100/50 cursor-pointer select-none w-full"
+    class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-100 dark:border-slate-700/70 transition-colors hover:bg-slate-100/50 dark:hover:bg-slate-800 cursor-pointer select-none w-full"
     @click="toggleValue"
   >
     <!-- Componente do PrimeVue -->
@@ -11,7 +11,7 @@
     <label
       v-if="label"
       :for="id"
-      class="text-sm font-medium text-slate-700 cursor-pointer"
+      class="text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
       @click.prevent
     >
       {{ label }}

@@ -1,15 +1,18 @@
 <template>
   <div class="p-6 max-w-7xl mx-auto space-y-6">
-    <!-- Componente global para exibir mensagens de sucesso/erro (Toast) -->
-    <Toast />
-
     <!-- Cabeçalho da Página -->
     <div
-      class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-xs"
+      class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-xs dark:bg-slate-900 dark:border-slate-800"
     >
       <div>
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Gerenciamento de Ativos</h1>
-        <p class="text-sm text-slate-500 mt-1">Tela de controle de ativos (FIIs, Ações, etc.).</p>
+        <h1
+          class="text-2xl font-bold text-slate-900 tracking-tight text-slate-800 dark:text-slate-100"
+        >
+          Gerenciamento de Ativos
+        </h1>
+        <p class="text-sm text-slate-500 mt-1 dark:text-slate-400">
+          Tela de controle de ativos (FIIs, Ações, etc.).
+        </p>
       </div>
 
       <BaseButton label="Novo Ativo" icon="mdi mdi-plus" size="x-small" @click="openNewAtivo" />
@@ -42,6 +45,7 @@
 </template>
 
 <script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
 import { ref, onMounted } from 'vue'
 import { ativoService } from '@/services/AtivoService.ts'
 import BaseButton from '../components/BaseButton.vue'
@@ -56,6 +60,8 @@ const loading = ref(false)
 const modalAberto = ref(false)
 const ativoSelecionado = ref<AtivoDto | null>(null)
 const salvandoDados = ref(false)
+
+const toast = useToast()
 
 const getAtivos = async () => {
   loading.value = true
@@ -96,9 +102,21 @@ const excluir = async (id: string) => {
   salvandoDados.value = true
   try {
     await ativoService.delete(id)
+    toast.add({
+      severity: 'success',
+      summary: 'Sucesso',
+      detail: `Ativo excluído com sucesso!`,
+      life: 3000,
+    })
     await getAtivos()
   } catch (error) {
-    console.error('Erro ao excluir ativo:', error)
+    const msgErro = error instanceof Error ? error.message : 'Tente novamente.'
+    toast.add({
+      severity: 'error',
+      summary: 'Erro',
+      detail: msgErro,
+      life: 3000,
+    })
   } finally {
     salvandoDados.value = false
   }
@@ -106,6 +124,7 @@ const excluir = async (id: string) => {
 
 const saveAtivo = async (dados: AtivoForm) => {
   salvandoDados.value = true
+  let textMessage = ''
   try {
     if (dados.id) {
       await ativoService.update({
@@ -119,6 +138,8 @@ const saveAtivo = async (dados: AtivoForm) => {
         valorPatrimonial: dados.valorPatrimonial,
         ativo: dados.ativo,
       })
+
+      textMessage = 'atualizado'
     } else {
       await ativoService.create({
         segmentoId: dados.segmentoId,
@@ -129,12 +150,27 @@ const saveAtivo = async (dados: AtivoForm) => {
         precoCota: dados.precoCota,
         valorPatrimonial: dados.valorPatrimonial,
       })
+
+      textMessage = 'cadastrado'
     }
+
+    toast.add({
+      severity: 'success',
+      summary: 'Sucesso',
+      detail: `Ativo ${textMessage} com sucesso!`,
+      life: 3000,
+    })
 
     modalAberto.value = false
     await getAtivos()
   } catch (error) {
-    console.error('Erro ao salvar ativo:', error)
+    const msgErro = error instanceof Error ? error.message : 'Tente novamente.'
+    toast.add({
+      severity: 'error',
+      summary: 'Erro',
+      detail: msgErro,
+      life: 3000,
+    })
   } finally {
     salvandoDados.value = false
   }

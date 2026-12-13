@@ -1,17 +1,20 @@
 <template>
   <div class="p-6 max-w-7xl mx-auto space-y-6">
-    <!-- Componente global para exibir mensagens de sucesso/erro (Toast) -->
-    <Toast />
-
     <!-- Cabeçalho da Página -->
     <div
-      class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-xs"
+      class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-xs dark:bg-slate-900 dark:border-slate-800"
     >
       <div>
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+        <h1
+          class="text-2xl font-bold text-slate-900 tracking-tight text-slate-800 dark:text-slate-100"
+        >
           Gerenciamento de Administradoras
         </h1>
-        <p class="text-sm text-slate-500 mt-1">Tela de controle das administradoras de fundos.</p>
+        <p
+          class="text-sm text-slate-500 mt-1 text-slate-800 dark:text-slate-100 dark:text-slate-400"
+        >
+          Tela de controle das administradoras de fundos.
+        </p>
       </div>
 
       <BaseButton
@@ -49,6 +52,7 @@
 </template>
 
 <script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
 import { ref, onMounted } from 'vue'
 import { administradoraService } from '@/services/AdministradoraService.ts'
 import BaseButton from '../components/BaseButton.vue'
@@ -66,6 +70,8 @@ const loading = ref(false)
 const modalAberto = ref(false)
 const administradoraSelecionada = ref<AdministradoraDto | null>(null)
 const salvandoDados = ref(false)
+
+const toast = useToast()
 
 const getAdministradoras = async () => {
   loading.value = true
@@ -101,9 +107,21 @@ const excluir = async (id: string) => {
   salvandoDados.value = true
   try {
     await administradoraService.delete(id)
+    toast.add({
+      severity: 'success',
+      summary: 'Sucesso',
+      detail: `Adminsitradora excluída com sucesso!`,
+      life: 3000,
+    })
     await getAdministradoras()
   } catch (error) {
-    console.error('Erro ao excluir administradora:', error)
+    const msgErro = error instanceof Error ? error.message : 'Tente novamente.'
+    toast.add({
+      severity: 'error',
+      summary: 'Erro',
+      detail: msgErro,
+      life: 3000,
+    })
   } finally {
     salvandoDados.value = false
   }
@@ -111,6 +129,7 @@ const excluir = async (id: string) => {
 
 const saveAdministradora = async (dados: AdministradoraForm) => {
   salvandoDados.value = true
+  let textMessage = ''
   try {
     if (dados.id) {
       await administradoraService.update({
@@ -120,18 +139,33 @@ const saveAdministradora = async (dados: AdministradoraForm) => {
         cnpjFundo: dados.cnpjFundo,
         ativo: dados.ativo,
       })
+      textMessage = 'atualizada'
     } else {
       await administradoraService.create({
         nomeFantasia: dados.nomeFantasia,
         cnpjEmpresa: dados.cnpjEmpresa,
         cnpjFundo: dados.cnpjFundo,
       })
+      textMessage = 'cadastrada'
     }
+
+    toast.add({
+      severity: 'success',
+      summary: 'Sucesso',
+      detail: `Administradora ${textMessage} com sucesso!`,
+      life: 3000,
+    })
 
     modalAberto.value = false
     await getAdministradoras()
   } catch (error) {
-    console.error('Erro ao salvar administradora:', error)
+    const msgErro = error instanceof Error ? error.message : 'Tente novamente.'
+    toast.add({
+      severity: 'error',
+      summary: 'Erro',
+      detail: msgErro,
+      life: 3000,
+    })
   } finally {
     salvandoDados.value = false
   }

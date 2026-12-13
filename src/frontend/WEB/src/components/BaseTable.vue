@@ -1,5 +1,7 @@
 <template>
-  <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+  <div
+    class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden transition-colors"
+  >
     <DataTable
       :value="items"
       stripedRows
@@ -11,13 +13,17 @@
       paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport"
       currentPageReportTemplate="Exibindo {first} a {last} de {totalRecords}"
       :pt="{
-        thead: { class: 'bg-slate-50 border-b border-slate-200' },
-        headerRow: { class: 'bg-slate-50' },
+        thead: {
+          class: 'bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800',
+        },
+        headerRow: { class: 'bg-slate-50 dark:bg-slate-950' },
       }"
     >
       <template #empty>
-        <div class="p-8 text-center text-slate-500 bg-white">
-          <i class="mdi mdi-database-outline text-3xl block mb-2 text-slate-300"></i>
+        <div class="p-8 text-center text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900">
+          <i
+            class="mdi mdi-database-outline text-3xl block mb-2 text-slate-300 dark:text-slate-600"
+          ></i>
           {{ emptyMessage }}
         </div>
       </template>
@@ -30,12 +36,13 @@
         :sortable="col.sortable"
         :pt="{
           headerCell: {
-            class: 'bg-slate-50 border-b border-slate-200 text-slate-700 py-3.5 font-semibold',
+            class:
+              'bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 py-3.5 font-semibold',
           },
           columnHeaderContent: { class: 'justify-center text-center' },
           bodyCell: {
             class:
-              'text-center! justify-center text-slate-700 py-3.5 bg-white border-b border-slate-100',
+              'text-center! justify-center text-slate-700 dark:text-slate-200 py-3.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800',
           },
         }"
       >
@@ -52,11 +59,13 @@
         class="w-32"
         :pt="{
           headerCell: {
-            class: 'bg-slate-50 border-b border-slate-200 text-slate-700 py-3.5 font-semibold',
+            class:
+              'bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 py-3.5 font-semibold',
           },
           columnHeaderContent: { class: 'justify-center text-center' },
           bodyCell: {
-            class: 'text-center! justify-center py-3.5 bg-white border-b border-slate-100',
+            class:
+              'text-center! justify-center py-3.5 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800',
           },
         }"
       >
@@ -64,15 +73,15 @@
           <div class="flex items-center justify-center gap-1">
             <slot name="actions" :row="slotProps.data">
               <BaseButton
-                rounded
-                size="x-small"
+                icon-only
+                size="small"
                 severity="primary"
                 icon="mdi mdi-pencil"
                 @click="$emit('edit', slotProps.data)"
               />
               <BaseButton
-                rounded
-                size="x-small"
+                icon-only
+                size="small"
                 severity="danger"
                 icon="mdi mdi-delete"
                 @click="openDialogConfirmation(slotProps.data)"
