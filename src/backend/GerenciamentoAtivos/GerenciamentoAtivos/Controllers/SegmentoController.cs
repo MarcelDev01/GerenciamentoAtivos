@@ -1,6 +1,7 @@
-﻿using GerenciamentoAtivos.Service.Interfaces;
+﻿using GerenciamentoAtivos.Service.DTO_s.Segmento;
+using GerenciamentoAtivos.Service.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using GerenciamentoAtivos.Service.DTO_s.Segmento;
 
 namespace GerenciamentoAtivos.API.Controllers
 {
@@ -8,19 +9,19 @@ namespace GerenciamentoAtivos.API.Controllers
     [Route("api/[controller]")]
     public class SegmentoController(ISegmentoService segmentoService) : ControllerBase
     {
-        private readonly ISegmentoService _segmentoService = segmentoService;
-
+        [Authorize]
         [HttpGet("Segmentos/")]
         public async Task<IActionResult> Segmentos()
         {
-            var result = await _segmentoService.Segmentos();
+            var result = await segmentoService.Segmentos();
             return Ok(result);
         }
 
+        [Authorize]
         [HttpGet("SegmentoByID/{id:guid}")]
         public async Task<IActionResult> SegmentoById(Guid id)
         {
-            var result = await _segmentoService.SegmentoById(id);
+            var result = await segmentoService.SegmentoById(id);
 
             if (result == null)
                 return NotFound(new { mensagem = "Segmento não encontrado." });
@@ -28,24 +29,26 @@ namespace GerenciamentoAtivos.API.Controllers
             return Ok(result);
         }
 
+        [Authorize]
         [HttpPost("CriarSegmento/")]
         public async Task<IActionResult> Create([FromBody] CriarSegmentoDto data)
         {
             if (data == null)
                 return BadRequest();
 
-            var segmento = await _segmentoService.Create(data);
+            var segmento = await segmentoService.Create(data);
 
             return Ok(segmento);
         }
 
+        [Authorize]
         [HttpPatch("AtualizarSegmento/")]
         public async Task<IActionResult> Update([FromBody] AtualizarSegmentoDto data)
         {
             if (data == null)
                 return BadRequest();
 
-            var result = await _segmentoService.Update(data);
+            var result = await segmentoService.Update(data);
 
             if (!result)
                 return NotFound(new { mensagem = "Segmento não encontrado para atualização." });
@@ -53,10 +56,11 @@ namespace GerenciamentoAtivos.API.Controllers
             return Ok();
         }
 
+        [Authorize]
         [HttpDelete("ExcluirSegmento/{id}")]
         public async Task<IActionResult> DeleteById(Guid id)
         {
-            var result = await _segmentoService.DeleteById(id);
+            var result = await segmentoService.DeleteById(id);
 
             if (!result)
                 return NotFound(new { mensagem = "Segmento não encontrado para exclusão." });

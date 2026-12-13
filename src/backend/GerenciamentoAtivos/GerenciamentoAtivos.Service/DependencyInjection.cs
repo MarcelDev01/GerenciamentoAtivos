@@ -13,6 +13,7 @@ namespace GerenciamentoAtivos.Service
             services.AddScoped<ISegmentoService, SegmentoService>();
             services.AddScoped<IAdministradoraService, AdministradoraService>();
             services.AddScoped<ILookupService, LookupService>();
+            services.AddScoped<IAuthService, AuthService>();
 
             return services;
         }

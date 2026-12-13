@@ -2,9 +2,6 @@
 using GerenciamentoAtivos.Domain.Interfaces;
 using GerenciamentoAtivos.Domain.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace GerenciamentoAtivos.Data.Repositories
 {

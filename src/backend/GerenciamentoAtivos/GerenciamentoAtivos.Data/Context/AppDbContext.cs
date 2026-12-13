@@ -8,6 +8,7 @@ namespace GerenciamentoAtivos.Data.Context
         public DbSet<Ativo> Ativos { get; set; }
         public DbSet<Segmento> Segmentos { get; set; }
         public DbSet<Administradora> Administradora { get; set; }
+        public DbSet<Usuario> Usuarios { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
